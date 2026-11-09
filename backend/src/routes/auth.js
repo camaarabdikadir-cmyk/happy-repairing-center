@@ -31,6 +31,25 @@ router.post('/users', auth, async (req, res) => {
     res.status(201).json(rows[0]);
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
+// EDIT USER (CUSUB)
+router.put('/users/:id', auth, async (req, res) => {
+  try {
+    if (req.user.role !== 'admin') return res.status(403).json({ error: 'Not admin' });
+    const { username, password, role } = req.body;
+    let query = 'UPDATE users SET username=$1, role=$2';
+    let params = [username, role];
+    if (password) {
+      const hash = await bcrypt.hash(password, 10);
+      query += ', password=$3 WHERE user_id=$4 RETURNING user_id, username, role';
+      params.push(hash, req.params.id);
+    } else {
+      query += ' WHERE user_id=$3 RETURNING user_id, username, role';
+      params.push(req.params.id);
+    }
+    const { rows } = await pool.query(query, params);
+    res.json(rows[0]);
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
 router.delete('/users/:id', auth, async (req, res) => {
   try {
     if (req.user.role !== 'admin') return res.status(403).json({ error: 'Not admin' });

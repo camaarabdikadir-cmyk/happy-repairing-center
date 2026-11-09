@@ -116,3 +116,24 @@ tbody tr:hover { background: var(--hover-bg); }
   .section-heading h2 { font-size: 24px; }
   .form-grid { grid-template-columns: 1fr; }
 }
+/* MOBILE DRAWER HEADER (Xiritaanka & Qoraalka) */
+.mobile-drawer-header {
+  display: none;
+}
+@media (max-width: 768px) {
+  .mobile-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  /* Hagaaji dhererka menu-ga iyo badhanka logout */
+  .nav {
+    padding: 0;
+    height: 100dvh; /* Wuxuu buuxiyaa shaashadda oo dhan */
+    overflow-y: auto; /* Haddii ay xogtu badan tahay, wuu is rogi karaa */
+    padding-bottom: 20px;
+  }
+}

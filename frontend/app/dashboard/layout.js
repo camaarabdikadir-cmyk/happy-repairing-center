@@ -46,6 +46,7 @@ export default function DashLayout({ children }) {
     localStorage.clear();
     router.push("/login");
   }
+  const isAdmin = user.role === "admin";
   const ThemeSwitcher = () => (
     <div className="theme-switcher">
       <button onClick={() => changeTheme("light")} className={theme === "light" ? "active" : ""} title="Light">
@@ -68,7 +69,9 @@ export default function DashLayout({ children }) {
           <span className="subtitle">Berbera, Somaliland</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 15 }}>
-          <span style={{ color: "var(--muted)", fontSize: 15 }} className="desktop-only">{user.username}</span>
+          <span style={{ color: "var(--muted)", fontSize: 15 }} className="desktop-only">
+            {user.username} ({isAdmin ? "Admin" : "Staff"})
+          </span>
           <div className="desktop-only">
             <ThemeSwitcher />
           </div>
@@ -78,25 +81,23 @@ export default function DashLayout({ children }) {
           </button>
         </div>
       </div>
+      {/* NAVIGATION / MOBILE DRAWER */}
       <div className={`nav ${menuOpen ? "active" : ""}`}>
+        {/* HEADER-KA MENU-GA MOBILKA (Wuxuu leeyahay qoraal & Xiritaan) */}
+        <div className="mobile-drawer-header">
+          <span style={{ fontFamily: "var(--font-heading)", fontSize: 20, fontWeight: 700 }}>Menu</span>
+          <button onClick={() => setMenuOpen(false)} style={{ background: "none", border: "none", fontSize: 24, cursor: "pointer", color: "var(--text)" }}>✕</button>
+        </div>
         <div className="mobile-theme-wrapper" style={{ display: "none" }}>
           <span style={{ fontWeight: 600, fontSize: 14 }}>Theme</span>
           <ThemeSwitcher />
         </div>
         <Link href="/dashboard" className={path === "/dashboard" ? "active" : ""}>Dashboard</Link>
-        {user.role !== "sales" && (
-          <>
-            <Link href="/dashboard/repairs" className={path === "/dashboard/repairs" ? "active" : ""}>Repairs</Link>
-            <Link href="/dashboard/spare-parts" className={path === "/dashboard/spare-parts" ? "active" : ""}>Spare Parts</Link>
-          </>
-        )}
-        {user.role !== "repair" && (
-          <Link href="/dashboard/sales" className={path === "/dashboard/sales" ? "active" : ""}>Sales</Link>
-        )}
-        {user.role !== "sales" && (
-          <Link href="/dashboard/payments" className={path === "/dashboard/payments" ? "active" : ""}>Payments</Link>
-        )}
-        {user.role === "admin" && (
+        <Link href="/dashboard/repairs" className={path === "/dashboard/repairs" ? "active" : ""}>Repairs</Link>
+        <Link href="/dashboard/sales" className={path === "/dashboard/sales" ? "active" : ""}>Sales</Link>
+        <Link href="/dashboard/spare-parts" className={path === "/dashboard/spare-parts" ? "active" : ""}>Spare Parts</Link>
+        <Link href="/dashboard/payments" className={path === "/dashboard/payments" ? "active" : ""}>Payments</Link>
+        {isAdmin && (
           <>
             <Link href="/dashboard/users" className={path === "/dashboard/users" ? "active" : ""}>Users</Link>
             <Link href="/dashboard/settings" className={path === "/dashboard/settings" ? "active" : ""}>Settings</Link>

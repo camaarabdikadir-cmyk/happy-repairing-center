@@ -8,6 +8,8 @@ app.use(express.json());
 app.use('/api/auth', require('./src/routes/auth'));
 app.use('/api/repairs', auth, require('./src/routes/repairs'));
 app.use('/api/spare-parts', auth, require('./src/routes/spareParts'));
+app.use('/api/settings', auth, require('./src/routes/settings'));
+
 app.use('/api/dashboard', auth, require('./src/routes/dashboard'));
 app.use('/api/payments', auth, require('./src/routes/payments'));
 app.use('/api/products', auth, require('./src/routes/products'));
@@ -16,3 +18,4 @@ app.use((err, req, res, next) => {
 });
 const port = process.env.PORT || 5001;
 app.listen(port, () => console.log(`✅ Server-ku wuxuu ka shaqaynayaa: http://localhost:${port}`));
+

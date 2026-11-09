@@ -52,7 +52,7 @@ export default function PaymentsPage() {
               })}
             </select>
           </label>
-          <label className="field">Lacagta La Bixiyay ($) <input type="number" step="0.01" required value={form.amount_paid} onChange={(e) => setForm({...form, amount_paid: Number(e.target.value)})} /></label>
+          <label className="field">Lacagta La Bixiyay ($) <input type="number" step="0.01" required placeholder="0.00" value={form.amount_paid || ""} onChange={(e) => setForm({...form, amount_paid: Number(e.target.value)})} /></label>
           <label className="field">Habka Lacagta
             <select value={form.payment_method} onChange={(e) => setForm({...form, payment_method: e.target.value})}>
               <option>Cash</option><option>Zaad</option><option>E-Dahab</option><option>Sahal</option>

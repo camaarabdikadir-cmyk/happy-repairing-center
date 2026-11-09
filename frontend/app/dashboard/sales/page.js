@@ -133,9 +133,9 @@ export default function SalesPage() {
               </h3>
               <label className="field full">Magaca Alaabta * <input required value={form.product_name} onChange={(e) => setForm({...form, product_name: e.target.value})} /></label>
               <label className="field">Nooca (Category) <input value={form.category} onChange={(e) => setForm({...form, category: e.target.value})} /></label>
-              <label className="field">Stock-ka Hadda <input type="number" value={form.current_stock} onChange={(e) => setForm({...form, current_stock: Number(e.target.value)})} /></label>
-              <label className="field">Qiimaha Iibsiga ($) <input type="number" value={form.buy_price} onChange={(e) => setForm({...form, buy_price: Number(e.target.value)})} /></label>
-              <label className="field">Qiimaha Iibka ($) <input type="number" value={form.sell_price} onChange={(e) => setForm({...form, sell_price: Number(e.target.value)})} /></label>
+              <label className="field">Stock-ka Hadda <input type="number" placeholder="0" value={form.current_stock || ""} onChange={(e) => setForm({...form, current_stock: Number(e.target.value)})} /></label>
+              <label className="field">Qiimaha Iibsiga ($) <input type="number" placeholder="0.00" value={form.buy_price || ""} onChange={(e) => setForm({...form, buy_price: Number(e.target.value)})} /></label>
+              <label className="field">Qiimaha Iibka ($) <input type="number" placeholder="0.00" value={form.sell_price || ""} onChange={(e) => setForm({...form, sell_price: Number(e.target.value)})} /></label>
               <div className="full" style={{ marginTop: 10 }}>
                 <button type="submit" className="btn">{editId ? "Update Product" : "Save Product"}</button>
               </div>
@@ -250,3 +250,4 @@ export default function SalesPage() {
     </div>
   );
 }
+
