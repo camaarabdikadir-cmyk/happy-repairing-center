@@ -1,8 +1,11 @@
 ﻿"use client";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { useUrlSearch, matches } from "@/lib/search";
+import SearchBox from "@/components/SearchBox";
 export default function SparePartsPage() {
   const [parts, setParts] = useState([]);
+  const [search, setSearch] = useUrlSearch();
   const [history, setHistory] = useState([]);
   const [showForm, setShowForm] = useState(false);
   const [editId, setEditId] = useState(null);
@@ -61,11 +64,12 @@ export default function SparePartsPage() {
           <div className="full" style={{ marginTop: 10 }}><button type="submit" className="btn">{editId ? "Update Part" : "Save Part"}</button></div>
         </form>
       )}
+      <SearchBox value={search} onChange={setSearch} placeholder="Search spare parts..." />
       <div className="table-wrap" style={{ marginBottom: 50 }}>
         <table>
           <thead><tr><th>Part Name</th><th>Brand</th><th>Buy Price</th><th>Sell Price</th><th>Stock</th><th>Used in Repairs</th><th>Internal Cost</th><th>Actions</th></tr></thead>
           <tbody>
-            {parts.map((p) => {
+            {parts.filter((p) => matches(search, p.part_id, [p.part_name, p.brand])).map((p) => {
               const usedQty = Number(p.used_qty) || 0;
               const internalCost = usedQty * Number(p.buy_price || 0);
               return (

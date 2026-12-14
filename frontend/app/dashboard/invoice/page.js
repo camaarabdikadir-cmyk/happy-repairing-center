@@ -25,7 +25,8 @@ function InvoiceContent() {
   if (!repair) return <div className="container">Loading Invoice...</div>;
   const cost = Number(repair.repair_cost) || 0;
   const paid = Number(repair.paid) || 0;
-  const balance = cost - paid;
+  const cancelled = repair.status === "Cancelled";
+  const balance = cancelled ? 0 : cost - paid;
   return (
     <>
       <style>{`
@@ -45,6 +46,7 @@ function InvoiceContent() {
         <div className="card" style={{ padding: 40, background: "#fff", color: "#000", borderRadius: 8 }}>
           <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "2px solid #a80000", paddingBottom: 20, marginBottom: 20 }}>
             <div>
+              <img src="/icon.jpg" alt="Happy Repairing Center logo" style={{ display: "block", width: 120, marginBottom: 8 }} />
               <h1 style={{ fontFamily: "var(--font-heading)", fontSize: 32, color: "#a80000", margin: 0 }}>
                 {storeInfo.store_name}
               </h1>
@@ -52,6 +54,7 @@ function InvoiceContent() {
             </div>
             <div style={{ textAlign: "right" }}>
               <h2 style={{ fontSize: 24, margin: 0, color: "#a80000" }}>INVOICE</h2>
+              {cancelled && <p style={{ margin: 0, fontWeight: "bold", fontSize: 18, color: "#dc2626" }}>CANCELLED</p>}
               <p style={{ margin: 0, fontWeight: "bold" }}>#JOB-{String(repair.repair_id).padStart(5, '0')}</p>
               <p style={{ margin: 0 }}>{new Date(repair.received_date || repair.created_at).toLocaleDateString()}</p>
             </div>

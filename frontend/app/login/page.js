@@ -30,7 +30,7 @@ export default function LoginPage() {
   return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh", background: "var(--bg)" }}>
       <div style={{ width: "100%", maxWidth: 400, background: "var(--surface)", padding: 40, borderRadius: 12, border: "1px solid var(--border)", boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}>
-        <h2 style={{ fontFamily: "var(--font-heading)", textAlign: "center", fontSize: 32, marginBottom: 8 }}>happy.repairing</h2>
+        <img src="/icon.jpg" alt="Happy Repairing Center" className="logo" style={{ display: "block", width: 160, margin: "0 auto 14px" }} />
         <p style={{ textAlign: "center", color: "var(--muted)", marginBottom: 30, fontSize: 15 }}>Fadlan gal system-ka</p>
         
         <form onSubmit={submit} className="form-grid" style={{ gridTemplateColumns: "1fr" }}>

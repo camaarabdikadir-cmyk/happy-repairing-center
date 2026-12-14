@@ -3,7 +3,7 @@ const pool = require('../db/pool');
 router.get('/', async (req, res) => {
   try {
     const { rows } = await pool.query(`
-      SELECT sp.*, COALESCE((SELECT SUM(quantity) FROM spare_parts_stock_out so WHERE so.part_id = sp.part_id), 0)::int AS used_qty
+      SELECT sp.*, COALESCE((SELECT SUM(quantity) FROM spare_parts_stock_out so WHERE so.part_id = sp.part_id AND NOT EXISTS (SELECT 1 FROM repairs r WHERE r.repair_id = so.repair_id AND r.cancelled_at IS NOT NULL)), 0)::int AS used_qty
       FROM spare_parts sp ORDER BY sp.part_name
     `);
     res.json(rows);

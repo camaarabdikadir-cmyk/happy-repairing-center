@@ -2,8 +2,11 @@
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useRouter } from "next/navigation";
+import { useUrlSearch, matches } from "@/lib/search";
+import SearchBox from "@/components/SearchBox";
 export default function UsersPage() {
   const [users, setUsers] = useState([]);
+  const [search, setSearch] = useUrlSearch();
   const [showForm, setShowForm] = useState(false);
   const [editId, setEditId] = useState(null);
   const [error, setError] = useState("");
@@ -67,11 +70,12 @@ export default function UsersPage() {
           <div className="full" style={{ marginTop: 10 }}><button type="submit" className="btn">{editId ? "Update User" : "Save User"}</button></div>
         </form>
       )}
+      <SearchBox value={search} onChange={setSearch} placeholder="Search users..." />
       <div className="table-wrap">
         <table>
           <thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Created</th><th>Actions</th></tr></thead>
           <tbody>
-            {users.map((u) => (
+            {users.filter((u) => matches(search, u.user_id, [u.username, u.role])).map((u) => (
               <tr key={u.user_id}>
                 <td>#{u.user_id}</td>
                 <td style={{ fontWeight: 600 }}>{u.username}</td>

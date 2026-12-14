@@ -1,8 +1,11 @@
 ﻿"use client";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { useUrlSearch, matches } from "@/lib/search";
+import SearchBox from "@/components/SearchBox";
 export default function SalesPage() {
   const [products, setProducts] = useState([]);
+  const [search, setSearch] = useUrlSearch();
   const [history, setHistory] = useState([]);
   const [activeTab, setActiveTab] = useState("products");
   const [showForm, setShowForm] = useState(false);
@@ -155,6 +158,7 @@ export default function SalesPage() {
               <h2 style={{ fontSize: 28, margin: 0, fontWeight: 700 }}>${potentialRevenue.toFixed(2)}</h2>
             </div>
           </div>
+          <SearchBox value={search} onChange={setSearch} placeholder="Search products..." />
           <div className="table-wrap">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: "var(--surface)", padding: "12px 15px", borderBottom: "1px solid var(--border)" }}>
               <h3 style={{ margin: 0, fontSize: 16 }}>All Products</h3>
@@ -165,7 +169,7 @@ export default function SalesPage() {
                 <tr><th>ID</th><th>Product Name</th><th>Category</th><th>Buy Price</th><th>Sell Price</th><th>Stock</th><th>Profit</th><th>Total Value</th><th>Actions</th></tr>
               </thead>
               <tbody>
-                {products.map((p) => {
+                {products.filter((p) => matches(search, p.product_id, [p.product_name, p.category])).map((p) => {
                   const stock = Number(p.current_stock) || 0;
                   const buy = Number(p.buy_price) || 0;
                   const sell = Number(p.sell_price) || 0;
