@@ -211,10 +211,10 @@ export default function PaymentsPage() {
 
       <div style={{ overflowX: "auto", marginBottom: 50 }}>
         <table>
-          <thead><tr><th>Date</th><th>Customer</th><th>Amount</th><th>Method</th><th>Status</th><th>Note</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Date</th><th>Customer</th><th>Amount</th><th>Method</th><th>Status</th><th>Note</th><th>Taken By</th><th>Actions</th></tr></thead>
           <tbody>
             {filteredPayments.length === 0 ? (
-              <tr><td colSpan={7} style={{ textAlign: "center", padding: 30, color: "var(--muted)" }}>
+              <tr><td colSpan={8} style={{ textAlign: "center", padding: 30, color: "var(--muted)" }}>
                 {search ? `No payments found for "${search}"` : "No payments yet"}
               </td></tr>
             ) : filteredPayments.map((p) => {
@@ -229,6 +229,7 @@ export default function PaymentsPage() {
                   <td><span className="badge" style={{ background: "var(--hover-bg)", color: "var(--text)" }}>{p.payment_method}</span></td>
                   <td>{p.status === "Cancelled" ? <span className="tag-cancelled">Cancelled · {p.refund_status}</span> : "Active"}</td>
                   <td style={{ color: "var(--muted)" }}>{p.note || "-"}</td>
+                  <td>{p.created_by || "-"}</td>
                   <td style={{ whiteSpace: "nowrap" }}>
                     {p.status !== "Cancelled" && <>
                       <button className="btn secondary" onClick={() => { setCorrectTarget(p); setCorrectionForm({ difference: 0, note: "" }); setError(""); }}

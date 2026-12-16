@@ -33,11 +33,11 @@ router.post('/', async (req, res) => {
     // 1. Keydi Repair-ka
     const { rows } = await client.query(`
       INSERT INTO repairs 
-      (customer_name, customer_phone, customer_address, device_type, brand, model, imei_serial, problem, repair_cost, received_date, status, repair_type, spare_part_id, spare_part_quantity) 
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,CURRENT_DATE,$10,$11,$12,$13) RETURNING *
+      (customer_name, customer_phone, customer_address, device_type, brand, model, imei_serial, problem, repair_cost, received_date, status, repair_type, spare_part_id, spare_part_quantity, created_by) 
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,CURRENT_DATE,$10,$11,$12,$13,$14) RETURNING *
     `, [
       b.customer_name, b.customer_phone, b.customer_address, b.device_type, b.brand, b.model, b.imei_serial, b.problem, b.repair_cost || 0, 
-      b.status || 'In Progress', b.repair_type || 'No Spare Part', b.spare_part_id || null, b.spare_part_quantity || 1
+      b.status || 'In Progress', b.repair_type || 'No Spare Part', b.spare_part_id || null, b.spare_part_quantity || 1, req.user?.username || req.user?.email || 'Staff'
     ]);
     const repair = rows[0];
     // 2. Haddii Spare Part la isticmaalay, ka jar stock-ga oo keydi taariikhda

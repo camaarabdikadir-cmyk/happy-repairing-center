@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useRouter } from "next/navigation";
@@ -40,6 +40,30 @@ export default function DashboardPage() {
           <button className={`btn ${filter === "yearly" ? "" : "secondary"}`} onClick={() => setFilter("yearly")}>This Year</button>
         </div>
       </div>
+      {/* TOTAL MONEY (all jobs: repairs + product sales) */}
+      {user.role === "admin" && data.total_money && (
+        <div style={{ marginBottom: 50 }}>
+          <div className="section-heading"><h2>Total Money (Lacagta Guud)</h2><div className="line"></div></div>
+          <div className="money-grid">
+            <div className="money-card">
+              <h3>Total Received</h3>
+              <div className="amount">${data.total_money.received.toFixed(2)}</div>
+              <div className="description">Repairs ${data.total_money.repairReceived.toFixed(2)} + Sales ${data.total_money.salesRevenue.toFixed(2)}</div>
+            </div>
+            <div className="money-card">
+              <h3>Expenses + Refunds</h3>
+              <div className="amount" style={{ color: "#dc2626" }}>-${(data.total_money.expenses + data.total_money.refunds).toFixed(2)}</div>
+              <div className="description">Expenses ${data.total_money.expenses.toFixed(2)} + Refunds ${data.total_money.refunds.toFixed(2)}</div>
+            </div>
+            <div className="money-card">
+              <h3>Net Money</h3>
+              <div className="amount" style={{ color: data.total_money.net < 0 ? "#dc2626" : "#16a34a" }}>{data.total_money.net < 0 ? "-" : ""}${Math.abs(data.total_money.net).toFixed(2)}</div>
+              <div className="description">Received minus expenses and refunds</div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* REPAIRS SECTION */}
       {user.role !== "sales" && data.repairs && (
         <div style={{ marginBottom: 50 }}>
@@ -130,7 +154,7 @@ export default function DashboardPage() {
           <div className="table-wrap">
             <table>
               <thead>
-                <tr><th>Customer</th><th>Device</th><th>Cost</th><th>Status</th></tr>
+                <tr><th>Customer</th><th>Device</th><th>Cost</th><th>Status</th><th>Registered By</th></tr>
               </thead>
               <tbody>
                 {data.recent.map((r) => (
@@ -139,10 +163,11 @@ export default function DashboardPage() {
                     <td>{r.brand} {r.model}</td>
                     <td>${Number(r.repair_cost || 0).toFixed(2)}</td>
                     <td style={{ fontWeight: 500 }}>{r.status}</td>
+                    <td>{r.created_by || "-"}</td>
                   </tr>
                 ))}
                 {data.recent.length === 0 && (
-                  <tr><td colSpan="4" style={{ textAlign: "center" }}>No repairs found for this period.</td></tr>
+                  <tr><td colSpan="5" style={{ textAlign: "center" }}>No repairs found for this period.</td></tr>
                 )}
               </tbody>
             </table>

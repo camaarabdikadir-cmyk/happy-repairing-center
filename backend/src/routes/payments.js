@@ -33,9 +33,9 @@ router.post('/', async (req, res) => {
     if (!repair_id || !(Number(amount_paid) > 0)) return res.status(400).json({ error: 'Repair and a positive amount are required.' });
     // Inserts nothing when the repair is missing or cancelled
     const { rows } = await pool.query(
-      `INSERT INTO repair_payments (repair_id, amount_paid, payment_method, payment_date, note)
-       SELECT repair_id, $2, $3, CURRENT_DATE, $4 FROM repairs WHERE repair_id=$1 AND status IS DISTINCT FROM 'Cancelled' RETURNING *`,
-      [repair_id, amount_paid, payment_method || 'Cash', note || '']
+      `INSERT INTO repair_payments (repair_id, amount_paid, payment_method, payment_date, note, created_by)
+       SELECT repair_id, $2, $3, CURRENT_DATE, $4, $5 FROM repairs WHERE repair_id=$1 AND status IS DISTINCT FROM 'Cancelled' RETURNING *`,
+      [repair_id, amount_paid, payment_method || 'Cash', note || '', req.user?.username || req.user?.email || 'Staff']
     );
     if (!rows[0]) return res.status(400).json({ error: 'Cannot take a payment for a cancelled or missing job.' });
     res.status(201).json(rows[0]);

@@ -146,11 +146,11 @@ export default function RepairsPage() {
 
       <div className="table-wrap">
         <table>
-          <thead><tr><th>#</th><th>Customer</th><th>Device</th><th>Cost</th><th>Paid</th><th>Status</th><th>Actions</th></tr></thead>
+          <thead><tr><th>#</th><th>Customer</th><th>Device</th><th>Cost</th><th>Paid</th><th>Status</th><th>Registered By</th><th>Actions</th></tr></thead>
           <tbody>
             {filteredRepairs.length === 0 ? (
               <tr>
-                <td colSpan={7} style={{ textAlign: "center", padding: 30, color: "var(--muted)" }}>
+                <td colSpan={8} style={{ textAlign: "center", padding: 30, color: "var(--muted)" }}>
                   {search ? `No results found for "${search}"` : "No repairs yet"}
                 </td>
               </tr>
@@ -165,6 +165,7 @@ export default function RepairsPage() {
                   <td>{r.brand} {r.model}</td>
                   <td>${Number(r.repair_cost || 0).toFixed(2)}</td>
                   <td>${Number(r.paid || 0).toFixed(2)}</td>
+                  <td>{r.created_by || "-"}</td>
                   <td>{r.status === "Cancelled"
                     ? <span className="tag-cancelled">Cancelled</span>
                     : <select value={r.status} onChange={(e) => updateStatus(r.repair_id, e.target.value)} style={{ padding: "6px", minHeight: "auto", fontSize: 13, width: "auto" }}>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>}</td>
